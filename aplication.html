@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leave Application Generator</title>
+  <style>
+    body {
+      font-family: 'Times New Roman', serif;
+      background: #f0f2f5;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2980b9;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 20px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+    }
+
+    input, textarea, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    button {
+      background-color: #2980b9;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #1f5f8b;
+    }
+
+    #applicationOutput {
+      margin-top: 20px;
+      padding: 20px;
+      border: 2px solid #2980b9;
+      border-radius: 8px;
+      min-height: 200px;
+      background: #ecf0f1;
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+
+    @media(max-width: 600px){
+      .container {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Leave Application Generator</h1>
+  <div class="container">
+    <form id="leaveForm">
+      <input type="text" id="name" placeholder="आपका नाम" required>
+      <input type="text" id="address" placeholder="पता" required>
+      <input type="text" id="school" placeholder="स्कूल/कॉलेज का नाम" required>
+      <select id="class" required>
+        <option value="">कक्षा चुनें</option>
+        <option value="1st Class">1वीं कक्षा</option>
+        <option value="2nd Class">2वीं कक्षा</option>
+        <option value="3rd Class">3वीं कक्षा</option>
+        <option value="4th Class">4वीं कक्षा</option>
+        <option value="5th Class">5वीं कक्षा</option>
+        <option value="6th Class">6वीं कक्षा</option>
+        <option value="7th Class">7वीं कक्षा</option>
+        <option value="8th Class">8वीं कक्षा</option>
+        <option value="9th Class">9वीं कक्षा</option>
+        <option value="10th Class">10वीं कक्षा</option>
+        <option value="11th Class">11वीं कक्षा</option>
+        <option value="12th Class">12वीं कक्षा</option>
+      </select>
+      <select id="template" required>
+        <option value="">छुट्टी का प्रकार चुनें</option>
+        <option value="Short Leave">Short Leave</option>
+        <option value="Medical Leave">Medical Leave</option>
+        <option value="Personal Leave">Personal Leave</option>
+      </select>
+      <textarea id="reason" placeholder="समस्या / छुट्टी का कारण" rows="4" required></textarea>
+      <input type="number" id="days" placeholder="कितने दिन की छुट्टी चाहिए" required min="1">
+      <button type="button" onclick="generateApplication()">Generate Application</button>
+    </form>
+
+    <div id="applicationOutput"></div>
+
+    <div style="margin-top:10px;">
+      <button onclick="copyApplication()">Copy</button>
+      <button onclick="printApplication()">Print</button>
+    </div>
+  </div>
+  <div class="container">
+  <h1>All Calculators</h1>
+  <div class="calculator-grid">
+    <div class="card" onclick="location.href='polygon-perimeter-calculator.html'">
+      <h2>Prime Calculator</h2>
+      <p>Check prime numbers and get advanced features like factorization and range.</p>
+    </div>
+    <div class="card" onclick="location.href='multiplication.html'">
+      <h2>Multiplication Calculator</h2>
+      <p>Multiply two numbers quickly and easily with result display.</p>
+    </div>
+    <div class="card" onclick="location.href='bmi.html'">
+      <h2>BMI Calculator</h2>
+      <p>Calculate your Body Mass Index (BMI) using weight and height.</p>
+    </div>
+    <div class="card" onclick="location.href='EMI.html'">
+      <h2>EMI Calculator</h2>
+      <p>Calculate monthly EMI for loans with principal, rate, and tenure.</p>
+    </div>
+    <div class="card" onclick="location.href='SIP-Calculator.html'">
+      <h2>SIP Calculator</h2>
+      <p>Estimate your mutual fund returns using SIP investment details.</p>
+    </div>
+    <div class="card" onclick="location.href='Age.html'">
+      <h2>Age Calculator</h2>
+      <p>Find your age in years, months, and days based on your date of birth.</p>
+    </div>
+    <div class="card" onclick="location.href='prcentage.html'">
+      <h2>Percentage Calculator</h2>
+      <p>Calculate percentage, percentage increase/decrease, and related values.</p>
+    </div>
+
+
+    <div class="card" onclick="location.href='time-calculator.html'">
+      <h2>Time Calculator</h2>
+  <p>Calculate duration, add/subtract hours and minutes, and find total time easily.</p>
+    </div>
+
+
+     <div class="card" onclick="location.href='calorie-calculator.html'">
+        <h2>Calorie Calculator</h2>
+  <p>Calculate daily calorie needs based on weight, height, age, gender, and activity level.</p>
+ </div>
+
+     <div class="card" onclick="location.href='date-calculator.html'">
+        <h2>Date Calculator</h2>
+  <p>Calculate difference between dates or find a future/past date quickly.</p>
+    </div>
+
+     <div class="card" onclick="location.href='dynamic-gpa-calculator.html'">
+      <h2>Dynamic GPA Calculator</h2>
+  <p>Calculate GPA dynamically for multiple subjects with different credits and grades.</p>
+    </div>
+
+     <div class="card" onclick="location.href='fuel-consumption-calculator.html'">
+      <h2>Fuel Consumption Calculator</h2>
+  <p>Calculate fuel consumption, mileage, and fuel costs for your vehicle efficiently.</p>
+    </div>
+
+
+    <div class="card" onclick="location.href='rational-calculator.html'">
+  <h2>Rational Calculator</h2>
+  <p>Perform addition, subtraction, multiplication, and division of fractions.</p>
+</div>
+
+<div class="card" onclick="location.href='fraction-addition-calculator.html'">
+  <h2>Fraction Addition Calculator</h2>
+  <p>Add two fractions and get the simplified result.</p>
+</div>
+
+<div class="card" onclick="location.href='hexa-to-decimal-calculator.html'">
+  <h2>Hexa to Decimal Calculator</h2>
+  <p>Convert any hexadecimal number into its decimal value instantly.</p>
+</div>
+
+<div class="card" onclick="location.href='GST-Calculator.html'">
+  <h2>GST Calculator</h2>
+  <p>Quickly calculate GST for any amount — inclusive or exclusive, with CGST/SGST or IGST options.</p>
+</div>
+<hr>
+<div class="card" onclick="location.href='resume-builder.html'">
+  <h2>Resume Builder</h2>
+  <p>Create professional resumes quickly — fill your details and download as PDF instantly.</p>
+</div>
+
+
+<div class="card" onclick="location.href='qr-code-generator.html'">
+  <h2>QR Code Generator</h2>
+  <p>Generate QR codes instantly for URLs, text, or contact info — ready to download or share.</p>
+</div>
+
+
+<!-- Grocery Bill Generator -->
+<div class="card" onclick="location.href='Grocery-Bill-Generator.html'">
+  <h2>Grocery / Retail Bill Generator</h2>
+  <p>Create bills for grocery or retail stores with quantity, GST, discounts, and PDF download.</p>
+</div>
+
+
+<!-- Utility Bill Generator -->
+<div class="card" onclick="location.href='Utility-Bill-Generator.html'">
+  <h2>Utility Bill Generator</h2>
+  <p>Generate electricity, water, or gas bills with consumption, taxes, and PDF export.</p>
+</div>
+
+
+<!-- Service Invoice Generator -->
+<div class="card" onclick="location.href='Service-Invoice-Generator.html'">
+  <h2>Service Invoice Generator</h2>
+  <p>Create invoices for services like freelance work or company projects with GST and PDF download.</p>
+</div>
+
+
+
+
+<!-- E-commerce Invoice Generator -->
+<div class="card" onclick="location.href='ecommerce-invoice.html'">
+  <h2>E-commerce / Online Store Invoice Generator</h2>
+  <p>Generate invoices for online orders with product list, taxes, discounts, shipping, and PDF.</p>
+</div>
+
+
+
+
+<!-- Medical Bill Generator -->
+<div class="card" onclick="location.href='medical-bill.html'">
+  <h2>Medical / Pharmacy Bill Generator</h2>
+  <p>Create medical bills with medicine list, quantity, GST, discounts, and PDF download.</p>
+</div>
+
+<div class="calculator-grid">
+  <div class="card" onclick="location.href='restaurant-bill-generator.html'">
+    <h2>Restaurant / Cafe Bill Generator</h2>
+    <p>Generate bills for restaurant or cafe orders. Add menu items, quantity, price, GST & discounts. Download PDF instantly.</p>
+  </div>
+
+
+
+
+  <script>
+    function generateApplication() {
+      const name = document.getElementById('name').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const school = document.getElementById('school').value.trim();
+      const studentClass = document.getElementById('class').value;
+      const template = document.getElementById('template').value;
+      const reason = document.getElementById('reason').value.trim();
+      const days = document.getElementById('days').value.trim();
+      const today = new Date().toLocaleDateString('hi-IN');
+
+      if(!name || !address || !school || !studentClass || !template || !reason || !days){
+        alert("कृपया सभी fields भरें।");
+        return;
+      }
+
+      let applicationText = `Date: ${today}\n\nTo,\nThe Principal,\n${school}\n\n`;
+
+      if(template === "Short Leave") {
+        applicationText += `Subject: Application for Short Leave\n\n`;
+        applicationText += `Respected Sir/Madam,\n\nMy name is ${name}. I am a student of ${studentClass}. I kindly request you to grant me short leave for ${days} day(s) due to ${reason}.\n\nThank you.\n\nSincerely,\n${name}\n${address}`;
+      } else if(template === "Medical Leave") {
+        applicationText += `Subject: Application for Medical Leave\n\n`;
+        applicationText += `Respected Sir/Madam,\n\nI, ${name} of ${studentClass}, am unable to attend school due to medical reasons: ${reason}. I request you to grant leave for ${days} day(s).\n\nThank you.\n\nSincerely,\n${name}\n${address}`;
+      } else if(template === "Personal Leave") {
+        applicationText += `Subject: Application for Personal Leave\n\n`;
+        applicationText += `Respected Sir/Madam,\n\nMy name is ${name}, student of ${studentClass}. I request personal leave for ${days} day(s) due to ${reason}.\n\nThank you.\n\nSincerely,\n${name}\n${address}`;
+      }
+
+      document.getElementById('applicationOutput').textContent = applicationText;
+    }
+
+    function copyApplication() {
+      const output = document.getElementById('applicationOutput').textContent;
+      if(!output) { alert("कृपया पहले आवेदन बनाएँ।"); return; }
+      navigator.clipboard.writeText(output).then(()=>alert("Application copied to clipboard!"));
+    }
+
+    function printApplication() {
+      const output = document.getElementById('applicationOutput').textContent;
+      if(!output) { alert("कृपया पहले आवेदन बनाएँ।"); return; }
+      const newWin = window.open('', '', 'width=800,height=600');
+      newWin.document.write('<pre style="font-family: Times New Roman; font-size:17px; padding:20px;">'+output+'</pre>');
+      newWin.document.close();
+      newWin.print();
+    }
+  </script>
+</body>
+</html>
